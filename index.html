@@ -1,200 +1,727 @@
-<!doctype html>
-<html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Fitter — Strength Training, $0.99 Once</title>
-<meta name="description" content="Fitter plans your lifting from what you actually moved last time. Adjust the whole session in one sentence. $0.99 once, no subscription, no account, no ads.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141413'/%3E%3Crect x='7' y='13' width='4' height='6' rx='1' fill='%23FAF9F6'/%3E%3Crect x='21' y='13' width='4' height='6' rx='1' fill='%23FAF9F6'/%3E%3Crect x='11' y='15' width='10' height='2' fill='%23FAF9F6'/%3E%3C/svg%3E">
+<meta name="description" content="Say one sentence and Fitter replans your workout. Fixed math picks your weights. $0.99 once. No subscription, no account, no ads.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230066FF'/%3E%3Cg fill='white'%3E%3Crect x='14' y='29' width='36' height='6' rx='3'/%3E%3Crect x='10' y='21' width='6' height='22' rx='3'/%3E%3Crect x='48' y='21' width='6' height='22' rx='3'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{
---bg:#FAF9F6;--surface:#FFFFFF;--well:#F2F0EB;--well-hover:#EAE7E0;
---line:#E6E3DC;--line-strong:#CEC9BE;
---ink:#141413;--ink-2:#575550;--ink-3:#6E6B65;
---accent:#C4451E;--accent-soft:rgba(196,69,30,.08);
---cta-bg:#141413;--cta-bg-hover:#2A2A27;--cta-ink:#FAF9F6;
---diff-add-bg:#EDF5F0;--diff-add-ink:#1F5E3B;
---diff-del-bg:#F8EFEA;--diff-del-ink:#8C3B2B;
---font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Hiragino Sans","Segoe UI",system-ui,sans-serif;
---font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:#fff; --bg-soft:#F5F7FA; --surface:#fff; --surface-2:#EEF2F7;
+  --ink:#0B0E14; --ink-2:#4C5769; --ink-3:#7C8798;
+  --line:rgba(11,14,20,.09); --line-strong:rgba(11,14,20,.14);
+  --brand:#0066FF; --brand-hover:#0052D6; --brand-ink:#0057E0;
+  --brand-tint:rgba(0,102,255,.08); --brand-tint-2:rgba(0,102,255,.14);
+  --ok:#0E9F5A; --warn:#D97706;
+  --nav-bg:rgba(255,255,255,.78);
+  --shadow-sm:0 1px 2px rgba(11,14,20,.05),0 4px 16px rgba(11,14,20,.05);
+  --shadow-md:0 2px 4px rgba(11,14,20,.05),0 16px 40px -12px rgba(11,14,20,.16);
+  --shadow-lg:0 4px 8px rgba(11,14,20,.06),0 32px 72px -20px rgba(0,60,160,.28);
+  --radius:24px;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
-@media(prefers-color-scheme:dark){:root{
---bg:#0E0E0D;--surface:#161614;--well:#1E1E1B;--well-hover:#282824;
---line:#272723;--line-strong:#3D3D37;
---ink:#F2F1EC;--ink-2:#A3A098;--ink-3:#848179;
---accent:#E86F48;--accent-soft:rgba(232,111,72,.14);
---cta-bg:#F2F1EC;--cta-bg-hover:#FFFFFF;--cta-ink:#0E0E0D;
---diff-add-bg:rgba(111,207,151,.10);--diff-add-ink:#72D19A;
---diff-del-bg:rgba(224,134,114,.10);--diff-del-ink:#E58D78;
-}}
-*{box-sizing:border-box}
-html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);border-top:2px solid var(--ink)}
-main{max-width:720px;margin:0 auto;padding:clamp(24px,4vw,36px) clamp(20px,5vw,32px) clamp(64px,10vw,96px)}
-header{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:-.015em}
-.brand svg{display:block}
-.platform{font-family:var(--font-mono);font-size:12px;color:var(--ink-3);letter-spacing:.02em}
-.platform .short{display:none}
-@media(max-width:420px){.platform .long{display:none}.platform .short{display:inline}}
-.hero{margin-top:clamp(48px,9vw,80px)}
-.eyebrow{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 16px}
-.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
-h1{font-size:clamp(2.125rem,5.5vw,3.125rem);line-height:1.08;font-weight:600;letter-spacing:-.032em;text-wrap:balance;margin:0 0 16px}
-.lead{font-size:clamp(1.0625rem,2.2vw,1.25rem);line-height:1.5;letter-spacing:-.012em;color:var(--ink-2);max-width:50ch;text-wrap:pretty;margin:0}
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px}
-.cta{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:10px;background:var(--cta-bg);color:var(--cta-ink);font-size:15px;font-weight:500;letter-spacing:-.01em;text-decoration:none;border:1px solid transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(20,20,19,.12);transition:background-color 140ms ease,transform 100ms cubic-bezier(.2,0,0,1),box-shadow 140ms ease}
-.cta-price{font-family:var(--font-mono);font-size:13.5px;font-variant-numeric:tabular-nums;opacity:.78;padding-left:10px;border-left:1px solid currentColor}
-.cta-arrow{font-size:14px;opacity:.65;transition:transform 140ms ease,opacity 140ms ease}
-.cta:hover{background:var(--cta-bg-hover);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(20,20,19,.12)}
-.cta:hover .cta-arrow{transform:translate(1.5px,-1.5px);opacity:1}
-.cta:active{transform:translateY(1px) scale(.99)}
-.cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.trust{font-size:13px;line-height:1.45;color:var(--ink-3);margin:0}
-@media(max-width:520px){.trust{flex-basis:100%}}
-.specimen{margin-top:clamp(48px,8vw,72px);background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.spec-head{display:flex;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-.spec-body{padding:20px}
-@media(min-width:640px){.spec-body{padding:24px}}
-.specimen input{position:absolute;opacity:0;pointer-events:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.chip{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 11px;border-radius:7px;font-size:12.5px;font-weight:500;background:var(--well);color:var(--ink-2);border:1px solid transparent;cursor:pointer;transition:background-color 140ms ease,color 140ms ease}
-.chip:hover{background:var(--well-hover)}
-.chip .cdot{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:0}
-#sc-1:checked~.chips label[for=sc-1],#sc-2:checked~.chips label[for=sc-2],#sc-3:checked~.chips label[for=sc-3]{background:var(--surface);color:var(--ink);border-color:var(--line-strong);box-shadow:0 1px 2px rgba(20,20,19,.06)}
-#sc-1:checked~.chips label[for=sc-1] .cdot,#sc-2:checked~.chips label[for=sc-2] .cdot,#sc-3:checked~.chips label[for=sc-3] .cdot{opacity:1}
-#sc-1:focus-visible~.chips label[for=sc-1],#sc-2:focus-visible~.chips label[for=sc-2],#sc-3:focus-visible~.chips label[for=sc-3]{outline:2px solid var(--accent);outline-offset:2px}
-.panel{display:none}
-#sc-1:checked~.panel-1,#sc-2:checked~.panel-2,#sc-3:checked~.panel-3{display:block}
-.prompt{display:flex;align-items:baseline;gap:10px;background:var(--well);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:18px}
-.prompt .chev{font-family:var(--font-mono);color:var(--accent);font-weight:600}
-.prompt .say{font-size:16px;line-height:1.45;letter-spacing:-.01em;flex:1}
-.prompt .stamp{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
-.diff-meta{display:flex;justify-content:space-between;gap:12px;font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding-bottom:10px;border-bottom:1px solid var(--line)}
-.diff{list-style:none;margin:0;padding:0}
-.diff li{display:grid;grid-template-columns:16px minmax(0,1fr) auto auto;gap:12px;align-items:baseline;padding:12px 8px;border-bottom:1px solid var(--line)}
-.diff li:last-child{border-bottom:none}
-.diff .sign{font-family:var(--font-mono);font-size:13px;text-align:center;color:var(--ink-3)}
-.diff .name{font-size:15px;font-weight:500;letter-spacing:-.01em}
-.diff .load{font-family:var(--font-mono);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;color:var(--ink-2)}
-.diff .tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
-.diff li.add{background:var(--diff-add-bg);box-shadow:inset 2px 0 0 var(--diff-add-ink);border-radius:4px}
-.diff li.add .sign{color:var(--diff-add-ink)}
-.diff li.del{opacity:.65}
-.diff li.del .sign{color:var(--diff-del-ink)}
-.diff li.del .name{text-decoration:line-through;text-decoration-color:var(--diff-del-ink)}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#080A0E; --bg-soft:#0D1017; --surface:#12161F; --surface-2:#171C27;
+    --ink:#F3F6FA; --ink-2:#A7B1C2; --ink-3:#6E7A8E;
+    --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16);
+    --brand:#2E82FF; --brand-hover:#5299FF; --brand-ink:#6FA8FF;
+    --brand-tint:rgba(46,130,255,.13); --brand-tint-2:rgba(46,130,255,.2);
+    --ok:#34C759; --warn:#FFB020;
+    --nav-bg:rgba(8,10,14,.72);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    --shadow-md:0 16px 40px -12px rgba(0,0,0,.55);
+    --shadow-lg:0 32px 72px -20px rgba(0,0,0,.7);
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif;
+  background:var(--bg); color:var(--ink);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:var(--brand);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--brand-ink);
+}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--brand)}
+h1{font-size:clamp(2.9rem,7.2vw,4.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:750}
+h2{font-size:clamp(2rem,4.4vw,3rem);line-height:1.08;letter-spacing:-.028em;font-weight:720}
+h3{font-size:1.1875rem;line-height:1.25;letter-spacing:-.015em;font-weight:650}
+.lead{font-size:clamp(1.0625rem,1.6vw,1.25rem);line-height:1.55;color:var(--ink-2);letter-spacing:-.008em}
+.section{padding:clamp(76px,10vw,124px) 0}
+.section-head{max-width:640px;margin-bottom:clamp(36px,5vw,56px)}
+.section-head h2{margin:16px 0 16px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation:none!important;transition:none!important}
+}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:50;height:60px;
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:720;font-size:18px;letter-spacing:-.02em}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,#1A7CFF,#0057E0);display:grid;place-items:center;box-shadow:0 4px 12px -2px rgba(0,102,255,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.nav-links{display:flex;gap:30px;font-size:14.5px;font-weight:550;color:var(--ink-2)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border-radius:999px;font-weight:650;letter-spacing:-.01em;
+  transition:transform .18s var(--ease),background .2s,box-shadow .2s;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn-brand{background:var(--brand);color:#fff;box-shadow:0 8px 20px -6px rgba(0,102,255,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-brand:hover{background:var(--brand-hover)}
+.btn-nav{padding:9px 18px;font-size:14.5px}
+.btn-lg{padding:16px 28px;font-size:16.5px}
+.btn-ink{background:var(--ink);color:var(--bg);box-shadow:var(--shadow-md)}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--ink);background:var(--surface)}
+.btn-ghost:hover{border-color:var(--ink-3)}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;padding:clamp(128px,16vw,168px) 0 clamp(64px,8vw,96px);
+  background:
+    radial-gradient(720px 460px at 78% -6%,rgba(0,102,255,.16),transparent 65%),
+    radial-gradient(560px 380px at 6% 0%,rgba(0,102,255,.07),transparent 60%),
+    linear-gradient(180deg,var(--bg-soft),var(--bg) 78%);
+  overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(40px,6vw,72px);align-items:center}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;width:fit-content;max-width:100%;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  font-size:13.5px;font-weight:600;box-shadow:var(--shadow-sm);
+}
+.hero-pill .tag{background:var(--brand);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.02em;white-space:nowrap;flex:none}
+.hero-pill .pill-text{white-space:nowrap}
+.hero h1{margin:26px 0 22px}
+.hero h1 .blue{color:var(--brand)}
+.hero .lead{max-width:520px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 26px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:550;color:var(--ink-2)}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust svg{color:var(--ok);flex:none}
+.hero-visual{position:relative;display:flex;justify-content:center;padding-top:52px}
+
+/* Phone */
+.phone{
+  position:relative;width:min(320px,82vw);aspect-ratio:320/648;flex:none;
+  background:#10131A;border-radius:54px;padding:11px;
+  box-shadow:var(--shadow-lg),inset 0 0 0 2px rgba(255,255,255,.14);
+}
+.phone-screen{
+  position:relative;height:100%;border-radius:44px;overflow:hidden;
+  background:var(--surface);display:flex;flex-direction:column;
+  padding:16px 18px 14px;
+}
+@media (prefers-color-scheme:dark){.phone-screen{background:#0E1219}}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:999px;background:#000;z-index:3}
+.statusbar{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:650;padding:2px 6px 14px}
+.statusbar .icons{display:flex;gap:6px;align-items:center}
+.phone-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.phone-head .title{font-size:23px;font-weight:750;letter-spacing:-.025em}
+.phone-head .sub{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.4;max-width:190px}
+.phone-head .change{font-size:13.5px;font-weight:600;color:var(--brand-ink);padding-top:4px}
+.mascot{
+  margin:6px auto 20px;width:118px;height:86px;position:relative;
+}
+.ex-row{
+  display:flex;align-items:center;gap:12px;padding:13px 2px;
+  border-top:1px solid var(--line);
+}
+.ex-thumb{width:38px;height:38px;border-radius:11px;background:var(--brand-tint);display:grid;place-items:center;color:var(--brand);flex:none}
+.ex-main{flex:1;min-width:0}
+.ex-name{font-size:14.5px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-detail{font-size:12.5px;color:var(--ink-2);margin-top:1px}
+.ex-delta{font-size:12.5px;font-weight:700;color:var(--ok)}
+.prompt-bar{
+  margin-top:auto;display:flex;align-items:center;gap:9px;
+  border:1px solid var(--line-strong);border-radius:999px;padding:11px 16px;
+  font-size:13.5px;color:var(--ink-3);background:var(--surface);
+}
+.tabbar{display:flex;justify-content:space-around;padding:14px 4px 2px;border-top:1px solid var(--line);margin-top:14px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--ink-3)}
+.tab.active{color:var(--brand-ink)}
+.float-card{
+  position:absolute;z-index:4;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;box-shadow:var(--shadow-md);padding:13px 16px;
+}
+.float-chat{top:0;left:-8px;max-width:218px;border-radius:20px 20px 20px 6px;background:var(--brand);color:#fff;border:0}
+.float-chat p{font-size:14px;line-height:1.45;font-weight:550}
+.float-replan{bottom:104px;right:-6px;display:flex;align-items:center;gap:10px}
+.float-replan .dot{width:34px;height:34px;border-radius:50%;background:var(--brand-tint);display:grid;place-items:center;color:var(--brand)}
+.float-replan b{font-size:13.5px;display:block}
+.float-replan small{font-size:12px;color:var(--ink-2)}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{margin-top:8px}
+  .float-chat{left:0}
+  .float-replan{right:0}
+}
+@media(max-width:420px){
+  .float-chat{max-width:186px;top:44px}
+  .float-replan{bottom:96px}
+}
+</style>
+<style>
 @media(max-width:560px){
-.diff li{grid-template-columns:16px minmax(0,1fr) auto}
-.diff .tag{grid-column:2}
-.prompt .stamp{display:none}
+  .hero{padding-top:104px}
+  .hero-pill{font-size:12.5px;padding-right:12px}
+  .hero-ctas{flex-direction:column;align-items:stretch}
+  .hero-ctas .btn{width:100%}
+  .formula-row .v{font-size:16.5px}
+  .formula-row .k{font-size:11.5px}
+  .float-chat{max-width:200px}
 }
-.spec-foot{font-family:var(--font-mono);font-size:12px;color:var(--ink-3);background:var(--well);border-top:1px solid var(--line);padding:12px 20px}
-.ledger{margin-top:clamp(56px,9vw,84px)}
-.section-label{font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0 0 20px}
-.ledger ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.ledger li{display:grid;grid-template-columns:28px 1fr;gap:6px 16px;padding:22px 0;border-bottom:1px solid var(--line)}
-.ledger li:last-child{border-bottom:none}
-.ledger .idx{font-family:var(--font-mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-3);padding-top:2px}
-.ledger h3{font-size:15px;font-weight:500;letter-spacing:-.01em;margin:0}
-.ledger p{font-size:15px;line-height:1.6;letter-spacing:-.006em;color:var(--ink-2);margin:4px 0 0}
-@media(min-width:640px){
-.ledger li{grid-template-columns:36px 200px 1fr;gap:16px 24px}
-.ledger p{margin:0}
+</style>
+</head>
+<body>
+<style>
+/* ---------- Stat band ---------- */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:34px 24px;text-align:center}
+.stat + .stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:750;letter-spacing:-.03em}
+.stat b .blue{color:var(--brand)}
+.stat>span{display:block;margin-top:5px;font-size:13.5px;font-weight:550;color:var(--ink-2)}
+@media(max-width:680px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .stat{padding:26px 14px}
 }
-.closing{margin-top:clamp(56px,8vw,76px);border-top:1px solid var(--line);padding-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;justify-content:space-between}
-.closing p{font-size:17px;font-weight:500;letter-spacing:-.012em;margin:0}
-.cta-quiet{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;border-radius:10px;background:transparent;border:1px solid var(--line-strong);color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;transition:background-color 140ms ease,border-color 140ms ease}
-.cta-quiet:hover{background:var(--well);border-color:var(--ink)}
-.cta-quiet:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-footer{margin-top:48px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:var(--ink-3)}
-footer nav{display:flex;gap:20px}
-footer a{color:var(--ink-3);text-decoration:none}
-footer a:hover{color:var(--ink)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head>
-<body><main>
-<header>
-<div class="brand"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--ink)"/><rect x="7" y="13" width="4" height="6" rx="1" fill="var(--bg)"/><rect x="21" y="13" width="4" height="6" rx="1" fill="var(--bg)"/><rect x="11" y="15" width="10" height="2" fill="var(--bg)"/></svg>Fitter</div>
-<div class="platform"><span class="long">iOS · iPadOS · watchOS</span><span class="short">iOS · Watch</span></div>
+
+/* ---------- Replan demo ---------- */
+.demo-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(40px,6vw,72px);align-items:center}
+.demo-copy p{margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{
+  padding:11px 18px;border-radius:999px;border:1px solid var(--line-strong);
+  font-size:14.5px;font-weight:600;background:var(--surface);
+  transition:all .22s var(--ease);
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-ink)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 20px -6px rgba(0,102,255,.55)}
+.demo-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:28px;
+  box-shadow:var(--shadow-md);padding:clamp(20px,3.4vw,30px);
+}
+.demo-prompt{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--brand-tint);border-radius:18px;padding:16px 18px;margin-bottom:8px;
+}
+.demo-prompt .avatar{width:32px;height:32px;border-radius:50%;background:var(--brand);display:grid;place-items:center;flex:none}
+.demo-prompt p{font-size:15.5px;line-height:1.45;font-weight:600;letter-spacing:-.01em}
+.demo-prompt small{display:block;font-size:12.5px;color:var(--ink-2);font-weight:550;margin-top:3px}
+.demo-rows .ex-row{padding:15px 2px}
+.badge-new{font-size:11px;font-weight:700;color:var(--brand-ink);background:var(--brand-tint);padding:3px 9px;border-radius:999px;letter-spacing:.03em}
+.demo-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:18px;border-top:1px solid var(--line);margin-top:4px;flex-wrap:wrap}
+.demo-foot .note{font-size:13.5px;color:var(--ink-2);font-weight:550;display:flex;gap:8px;align-items:center}
+.demo-foot .note svg{color:var(--ok);flex:none}
+.row-swap{animation:rowIn .5s var(--ease) both}
+@keyframes rowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.demo-grid{grid-template-columns:1fr}}
+
+/* ---------- Dark math section ---------- */
+.dark{background:#080B12;color:#F3F6FA;position:relative;overflow:hidden}
+.dark::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 420px at 85% 0%,rgba(0,102,255,.28),transparent 62%);pointer-events:none}
+.dark .wrap{position:relative}
+.dark .lead{color:#A7B1C2}
+.dark .eyebrow{color:#6FA8FF}
+.math-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,72px);align-items:center}
+.formula{
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);
+  border-radius:28px;padding:clamp(24px,3.6vw,36px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.formula-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.formula-row:last-of-type{border-bottom:0}
+.formula-row .k{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#7E8AA0}
+.formula-row .v{font-size:18px;white-space:nowrap;font-weight:700;letter-spacing:-.01em;text-align:right}
+.formula-row .v .plus{color:#34C759}
+.formula-result{margin-top:20px;background:rgba(0,102,255,.16);border:1px solid rgba(46,130,255,.35);border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.formula-result b{font-size:16px}
+.formula-result .big{font-size:24px;white-space:nowrap;font-weight:800;letter-spacing:-.02em}
+.barbell{display:flex;align-items:center;justify-content:center;gap:0;margin:30px 0 6px}
+.plate{flex:none;border-radius:6px;background:linear-gradient(180deg,#2A3347,#161C29);border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;font-size:10px;font-weight:700;color:#93A3BC}
+.bar{height:9px;flex:1;background:linear-gradient(180deg,#C7D2E4,#7E8AA0);border-radius:5px;min-width:36px}
+.math-points{margin-top:30px;display:grid;gap:18px}
+.math-points li{list-style:none;display:flex;gap:14px;font-size:15.5px;line-height:1.55;color:#C3CDDD}
+.math-points li b{color:#fff}
+.math-points .n{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(0,102,255,.22);color:#6FA8FF;font-size:12.5px;font-weight:750;display:grid;place-items:center;margin-top:1px}
+@media(max-width:900px){.math-grid{grid-template-columns:1fr}}
+
+/* ---------- Bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;box-shadow:var(--shadow-sm);overflow:hidden;position:relative;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.card .icon{width:46px;height:46px;border-radius:14px;background:var(--brand-tint);display:grid;place-items:center;color:var(--brand);margin-bottom:18px}
+.card p{margin-top:9px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.span-3{grid-column:span 3}.span-2{grid-column:span 2}.span-4{grid-column:span 4}
+.card-visual{margin-top:22px}
+.mini-rows{display:grid;gap:8px}
+.mini-row{display:flex;justify-content:space-between;align-items:center;background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600}
+.mini-row span{color:var(--ink-2);font-weight:550}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:12.5px;font-weight:650;padding:6px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.watch-row{display:flex;align-items:center;gap:18px}
+.watch{width:74px;height:92px;border-radius:24px;background:#10131A;padding:7px;flex:none;box-shadow:var(--shadow-md)}
+.watch-screen{height:100%;border-radius:18px;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.watch-screen b{font-size:19px;letter-spacing:-.02em}
+.watch-screen small{font-size:9.5px;color:#8A94A6;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
+.big-num{font-size:clamp(2.6rem,5vw,3.6rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+.big-num .blue{color:var(--brand)}
+@media(max-width:860px){
+  .bento{grid-template-columns:1fr 1fr}
+  .span-3,.span-4{grid-column:span 2}
+  .span-2{grid-column:span 1}
+}
+@media(max-width:560px){
+  .bento{grid-template-columns:1fr}
+  .span-2,.span-3,.span-4{grid-column:span 1}
+  .card{padding:24px}
+}
+
+/* ---------- Price (brand blue) ---------- */
+.price{background:linear-gradient(160deg,#0073FF,#0052D6 72%);color:#fff;position:relative;overflow:hidden}
+.price::before{content:"";position:absolute;inset:0;background:radial-gradient(680px 420px at 12% -10%,rgba(255,255,255,.22),transparent 60%)}
+.price .wrap{position:relative}
+.price-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,72px);align-items:center}
+.price .eyebrow{color:#BFD9FF}.price .eyebrow::before{background:#fff}
+.price h2{margin:16px 0 16px}
+.price .lead{color:rgba(255,255,255,.85)}
+.price-card{
+  background:#fff;color:#0B0E14;border-radius:28px;padding:clamp(26px,3.6vw,36px);
+  box-shadow:0 36px 80px -24px rgba(0,30,90,.5);
+}
+.price-compare{display:flex;align-items:center;gap:16px;flex-wrap:nowrap}
+.price-compare .amount{font-size:clamp(3rem,7vw,4.8rem);white-space:nowrap;font-weight:820;letter-spacing:-.045em;line-height:1}
+.price-compare .once{font-size:17px;font-weight:700;color:#0057E0}
+.price-compare .was{font-size:16px;color:#7C8798;font-weight:600}
+.price-compare .was s{text-decoration-thickness:2px}
+.price-list{margin:24px 0;display:grid;gap:12px}
+.price-list li{list-style:none;display:flex;gap:11px;font-size:15.5px;font-weight:550;color:#2A3347;align-items:center}
+.price-list svg{color:#0E9F5A;flex:none}
+.btn-white{background:#0B0E14;color:#fff;width:100%}
+.btn-white:hover{background:#1B2230}
+.price-note{text-align:center;font-size:13px;color:#7C8798;margin-top:14px;font-weight:550}
+@media(max-width:900px){.price-grid{grid-template-columns:1fr}}
+
+/* ---------- FAQ / final / footer ---------- */
+.faq{max-width:760px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:22px 4px;font-size:17px;font-weight:650;letter-spacing:-.012em;
+  display:flex;justify-content:space-between;align-items:center;gap:18px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .plus{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;transition:transform .3s var(--ease);color:var(--ink-2)}
+.faq details[open] summary .plus{transform:rotate(45deg)}
+.faq .a{padding:0 4px 24px;color:var(--ink-2);line-height:1.6;font-size:15.5px;max-width:640px}
+.final{text-align:center;padding:clamp(84px,11vw,132px) 0;background:radial-gradient(640px 360px at 50% 110%,rgba(0,102,255,.14),transparent 65%),var(--bg-soft);border-top:1px solid var(--line)}
+.final h2{max-width:620px;margin:0 auto 18px}
+.final .lead{max-width:520px;margin:0 auto 34px}
+footer{border-top:1px solid var(--line);padding:38px 0 46px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.footer-links{display:flex;gap:26px;font-size:14px;font-weight:550;color:var(--ink-2)}
+.footer-links a:hover{color:var(--ink)}
+.footer-note{font-size:13.5px;color:var(--ink-3)}
+</style>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#" aria-label="Fitter home">
+      <span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 12h11M4 8v8M7.5 6.5v11M20 8v8M16.5 6.5v11"/></svg></span>
+      Fitter
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#replan">Replan</a>
+      <a href="#math">Weight math</a>
+      <a href="#features">Features</a>
+      <a href="#price">Price</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-brand btn-nav" href="https://apps.apple.com/app/id6851833633">Get Fitter · $0.99</a>
+  </div>
 </header>
 
-<section class="hero" aria-labelledby="hero-title">
-<p class="eyebrow"><span class="dot"></span>Strength training · $0.99 once</p>
-<h1 id="hero-title">Your next workout is ready.</h1>
-<p class="lead">Fitter plans your lifting from what you actually moved last time. When the gym changes, adjust the whole session in one sentence.</p>
-<div class="hero-actions">
-<a class="cta" href="https://apps.apple.com/app/id6851833633">Get Fitter<span class="cta-price">$0.99</span><span class="cta-arrow" aria-hidden="true">↗</span></a>
-<p class="trust">One-time purchase.<br>No subscription, no account, no ads.</p>
-</div>
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-pill"><span class="tag">$0.99 once</span><span class="pill-text">No subscription · No account · No ads</span></span>
+      <h1>You lift.<br><span class="blue">Fitter does<br>the rest.</span></h1>
+      <p class="lead">Today&rsquo;s workout is ready when you open the app — every weight picked from what you lifted last time. Rack taken, short on time, shoulder acting up? Say one sentence and the plan adjusts.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-ink btn-lg" href="https://apps.apple.com/app/id6851833633">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.94 3.6 2.88 1.45-.06 2-.93 3.74-.93s2.24.93 3.77.9c1.56-.02 2.55-1.41 3.5-2.8 1.1-1.61 1.55-3.17 1.58-3.25-.04-.02-3.03-1.16-3.07-4.6ZM14.15 4.06c.8-.97 1.34-2.31 1.19-3.65-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.64Z"/></svg>
+          Download on the App&nbsp;Store
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#replan">See it replan</a>
+      </div>
+      <div class="trust">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Private iCloud sync</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fitbod import</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>iPhone · iPad · Watch</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="float-card float-chat"><p>&ldquo;The rack is taken and I only have 30 minutes&rdquo;</p></div>
+      <div class="phone" role="img" aria-label="Fitter app showing today's upper body workout">
+        <div class="phone-screen">
+          <div class="island"></div>
+          <div class="statusbar"><span>9:41</span>
+            <span class="icons">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg>
+              <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23.5 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".4"/></svg>
+            </span>
+          </div>
+          <div class="phone-head">
+            <div>
+              <div class="title">Upper body</div>
+              <div class="sub">60 min. Chest, back and shoulders recovered.</div>
+            </div>
+            <span class="change">Change</span>
+          </div>
+          <svg class="mascot" viewBox="0 0 118 86" aria-hidden="true">
+            <path d="M14 78c0-30 20-52 45-52s45 22 45 52Z" fill="#0066FF"/>
+            <path d="M38 52c3-6 10-6 13 0M67 52c3-6 10-6 13 0" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <rect x="6" y="72" width="106" height="7" rx="3.5" fill="#0B0E14"/>
+            <rect x="2" y="60" width="9" height="30" rx="4" fill="#0B0E14"/>
+            <rect x="107" y="60" width="9" height="30" rx="4" fill="#0B0E14"/>
+          </svg>
+          <div class="ex-row">
+            <span class="ex-thumb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 12h11M4 8v8M7.5 6.5v11M20 8v8M16.5 6.5v11"/></svg></span>
+            <div class="ex-main"><div class="ex-name">Barbell row</div><div class="ex-detail">4 sets of 9 · 105 lb</div></div>
+            <span class="ex-delta">+5 lb</span>
+          </div>
+          <div class="ex-row">
+            <span class="ex-thumb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 12h11M4 8v8M7.5 6.5v11M20 8v8M16.5 6.5v11"/></svg></span>
+            <div class="ex-main"><div class="ex-name">Incline bench press</div><div class="ex-detail">4 sets of 9 · 105 lb</div></div>
+            <span class="ex-delta">+5 lb</span>
+          </div>
+          <div class="ex-row">
+            <span class="ex-thumb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 12h11M4 8v8M7.5 6.5v11M20 8v8M16.5 6.5v11"/></svg></span>
+            <div class="ex-main"><div class="ex-name">Cable fly</div><div class="ex-detail">3 sets of 12 · 30 lb</div></div>
+            <span class="ex-delta">+2.5 lb</span>
+          </div>
+          <div style="display:flex;justify-content:flex-start;margin:16px 0 4px"><span style="background:var(--brand);color:#fff;font-size:14px;font-weight:650;padding:11px 20px;border-radius:999px;box-shadow:0 8px 18px -6px rgba(0,102,255,.55)">Start workout</span></div>
+          <div class="prompt-bar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+            Ask or change anything
+          </div>
+          <div class="tabbar">
+            <span class="tab active"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 12h11M4 8v8M7.5 6.5v11M20 8v8M16.5 6.5v11"/></svg>Today</span>
+            <span class="tab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Plan</span>
+            <span class="tab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 9 12l4 3 7-9"/></svg>Progress</span>
+            <span class="tab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Exercises</span>
+          </div>
+        </div>
+      </div>
+      <div class="float-card float-replan">
+        <span class="dot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span><b>Replanned</b><small>Dumbbells · 30 min</small></span>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="specimen" aria-labelledby="adjust-label">
-<div class="spec-head"><span id="adjust-label">Adjustment preview</span><span>Tap a scenario</span></div>
-<div class="spec-body">
-<input type="radio" name="scenario" id="sc-1" checked>
-<input type="radio" name="scenario" id="sc-2">
-<input type="radio" name="scenario" id="sc-3">
-<div class="chips">
-<label class="chip" for="sc-1"><span class="cdot"></span>Rack is taken · 30 min</label>
-<label class="chip" for="sc-2"><span class="cdot"></span>Shoulder feels tight</label>
-<label class="chip" for="sc-3"><span class="cdot"></span>Hotel dumbbells only</label>
-</div>
-
-<div class="panel panel-1">
-<div class="prompt"><span class="chev">❯</span><span class="say">“The rack is taken and I only have 30 minutes.”</span><span class="stamp">Rebuilt ↵</span></div>
-<div class="diff-meta"><span>Upper push · 28 min</span><span>From your log</span></div>
-<ul class="diff">
-<li class="del"><span class="sign">−</span><span class="name">Barbell Bench Press</span><span class="load">4 × 6 · 185 lb</span><span class="tag">Swapped out</span></li>
-<li class="add"><span class="sign">+</span><span class="name">Dumbbell Bench Press</span><span class="load">3 × 8 · 70 lb ea</span><span class="tag">Matched load</span></li>
-<li><span class="sign">·</span><span class="name">Weighted Dip</span><span class="load">3 × 8 · +25 lb</span><span class="tag">Kept · −1 set</span></li>
-<li><span class="sign">·</span><span class="name">Cable Lateral Raise</span><span class="load">3 × 15 · 15 lb</span><span class="tag">Kept</span></li>
-<li class="del"><span class="sign">−</span><span class="name">Overhead Tricep Extension</span><span class="load">3 × 12 · 40 lb</span><span class="tag">Trimmed for time</span></li>
-</ul>
-</div>
-
-<div class="panel panel-2">
-<div class="prompt"><span class="chev">❯</span><span class="say">“My right shoulder feels tight today.”</span><span class="stamp">Rebuilt ↵</span></div>
-<div class="diff-meta"><span>Upper push · Joint-safe</span><span>From your log</span></div>
-<ul class="diff">
-<li class="del"><span class="sign">−</span><span class="name">Barbell Overhead Press</span><span class="load">4 × 5 · 115 lb</span><span class="tag">Removed overhead</span></li>
-<li class="add"><span class="sign">+</span><span class="name">Landmine Press</span><span class="load">3 × 10 · 65 lb</span><span class="tag">Neutral arc</span></li>
-<li class="del"><span class="sign">−</span><span class="name">Flat Barbell Bench</span><span class="load">4 × 6 · 185 lb</span><span class="tag">Swapped</span></li>
-<li class="add"><span class="sign">+</span><span class="name">Neutral-Grip DB Floor Press</span><span class="load">3 × 8 · 65 lb ea</span><span class="tag">Reduced ROM</span></li>
-<li><span class="sign">·</span><span class="name">Face Pull</span><span class="load">3 × 15 · 35 lb</span><span class="tag">Kept</span></li>
-</ul>
-</div>
-
-<div class="panel panel-3">
-<div class="prompt"><span class="chev">❯</span><span class="say">“At a hotel gym, only dumbbells up to 50 lb.”</span><span class="stamp">Rebuilt ↵</span></div>
-<div class="diff-meta"><span>Lower · Dumbbells ≤ 50 lb</span><span>From your log</span></div>
-<ul class="diff">
-<li class="del"><span class="sign">−</span><span class="name">Back Squat</span><span class="load">4 × 5 · 245 lb</span><span class="tag">No barbell</span></li>
-<li class="add"><span class="sign">+</span><span class="name">Bulgarian Split Squat</span><span class="load">4 × 10 · 50 lb ea</span><span class="tag">Capped at 50 lb</span></li>
-<li class="del"><span class="sign">−</span><span class="name">Romanian Deadlift</span><span class="load">3 × 8 · 205 lb</span><span class="tag">Swapped</span></li>
-<li class="add"><span class="sign">+</span><span class="name">Single-Leg DB RDL</span><span class="load">3 × 10 · 45 lb ea</span><span class="tag">Unilateral load</span></li>
-<li><span class="sign">·</span><span class="name">Hanging Knee Raise</span><span class="load">3 × 12 · BW</span><span class="tag">Kept</span></li>
-</ul>
-</div>
-</div>
-<div class="spec-foot">Weights calculated from your history. AI edits structure, never load.</div>
+<section class="stats" aria-label="Fitter at a glance">
+  <div class="wrap stats-grid">
+    <div class="stat"><b><span class="blue">$0.99</span></b><span>once, not per month</span></div>
+    <div class="stat"><b>313</b><span>exercises built in</span></div>
+    <div class="stat"><b>0</b><span>accounts, ads, servers</span></div>
+    <div class="stat"><b>3</b><span>iPhone · iPad · Watch</span></div>
+  </div>
 </section>
 
-<section class="ledger" aria-labelledby="principles-label">
-<p class="section-label" id="principles-label">Principles</p>
-<ul>
-<li><span class="idx">01</span><h3>Fixed math, not guesswork</h3><p>AI reshapes the session when plans change; deterministic progression from your own log picks every weight and rep on the bar.</p></li>
-<li><span class="idx">02</span><h3>Private by architecture</h3><p>No account, no backend server, no analytics SDK. Your training history stays on your devices and syncs through your private iCloud.</p></li>
-<li><span class="idx">03</span><h3>Owned for $0.99</h3><p>Pay once across iPhone, iPad, and Apple Watch. No $96/year subscription wall, no ads, and one-tap Fitbod CSV import.</p></li>
-</ul>
+<section class="section" id="replan">
+  <div class="wrap demo-grid">
+    <div class="demo-copy reveal">
+      <span class="eyebrow">One-sentence replan</span>
+      <h2 style="margin:16px 0 18px">The rack is taken.<br>Again.</h2>
+      <p class="lead">Real gyms don&rsquo;t follow spreadsheets. Tell Fitter what changed in plain English and today&rsquo;s workout rebuilds around the equipment, time, and body you actually have — sets you already finished stay finished.</p>
+      <div class="chips" role="tablist" aria-label="Try a scenario">
+        <button class="chip active" data-scenario="rack" role="tab" aria-selected="true">&ldquo;Rack taken, 30 minutes&rdquo;</button>
+        <button class="chip" data-scenario="time" role="tab" aria-selected="false">&ldquo;Only 30 minutes&rdquo;</button>
+        <button class="chip" data-scenario="shoulder" role="tab" aria-selected="false">&ldquo;My shoulder hurts&rdquo;</button>
+      </div>
+    </div>
+    <div class="demo-card reveal" aria-live="polite">
+      <div class="demo-prompt">
+        <span class="avatar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
+        <p><span id="demo-prompt-text">The rack is taken and I only have 30 minutes</span>
+        <small id="demo-prompt-sub">Swapped to dumbbells · same muscles, same volume</small></p>
+      </div>
+      <div class="demo-rows" id="demo-rows"></div>
+      <div class="demo-foot">
+        <span class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span id="demo-note">Weights carried over from your log</span></span>
+        <a class="btn btn-brand" style="padding:11px 20px;font-size:14.5px" href="https://apps.apple.com/app/id6851833633">Start · $0.99</a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<div class="closing">
-<p>Ready before you unrack.</p>
-<a class="cta-quiet" href="https://apps.apple.com/app/id6851833633">Get Fitter · $0.99 <span aria-hidden="true">↗</span></a>
-</div>
+<section class="section dark" id="math">
+  <div class="wrap math-grid">
+    <div class="reveal">
+      <span class="eyebrow">Weight math</span>
+      <h2 style="margin:16px 0 18px">Fixed math on<br>every weight.</h2>
+      <p class="lead">The AI only understands what you said. It never guesses numbers onto your bar. Every load is calculated from your last session — good day, the weight moves up; rough day, it waits.</p>
+      <ul class="math-points">
+        <li><span class="n">1</span><span><b>From your log, not a model.</b> Progression rules run on sets you actually completed.</span></li>
+        <li><span class="n">2</span><span><b>Plate-rounded.</b> Loads land on weights your gym can actually build.</span></li>
+        <li><span class="n">3</span><span><b>Explainable.</b> Every number shows where it came from. No black box.</span></li>
+      </ul>
+    </div>
+    <div class="formula reveal">
+      <div class="formula-row"><span class="k">Last session · Row</span><span class="v mono">4 × 9 @ 100 lb</span></div>
+      <div class="formula-row"><span class="k">All sets done</span><span class="v mono"><span class="plus">+5 lb</span></span></div>
+      <div class="formula-row"><span class="k">Plates / side</span><span class="v mono">45 + 5 + 2.5</span></div>
+      <div class="barbell" aria-hidden="true">
+        <span class="plate" style="width:16px;height:74px">45</span><span class="plate" style="width:13px;height:58px;margin-left:3px">5</span><span class="plate" style="width:11px;height:44px;margin-left:3px">2.5</span>
+        <span class="bar"></span>
+        <span class="plate" style="width:11px;height:44px;margin-right:3px">2.5</span><span class="plate" style="width:13px;height:58px;margin-right:3px">5</span><span class="plate" style="width:16px;height:74px">45</span>
+      </div>
+      <div class="formula-result"><b>Today</b><span class="big mono">4 × 9 @ 105 lb</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Everything included</span>
+      <h2>Small app.<br>Nothing held back.</h2>
+      <p class="lead">No tiers, no unlocks, no &ldquo;Pro&rdquo; wall between you and your own training log.</p>
+    </div>
+    <div class="bento">
+      <article class="card span-4 reveal">
+        <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+        <h3>Bring your Fitbod history</h3>
+        <p>Import your workouts and PRs instead of starting your log from zero. Fitter picks up progression where you left off.</p>
+        <div class="card-visual mini-rows">
+          <div class="mini-row">Fitbod export <span>142 workouts</span></div>
+          <div class="mini-row">Personal records <span>restored</span></div>
+          <div class="mini-row">Next weights <span>calculated</span></div>
+        </div>
+      </article>
+      <article class="card span-2 reveal">
+        <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        <h3>Private by architecture</h3>
+        <p>No account, no servers, no tracking. Your lifts sync through your own iCloud — and nowhere else.</p>
+        <div class="card-visual pills"><span class="pill">No account</span><span class="pill">No ads</span><span class="pill">Offline-first</span></div>
+      </article>
+      <article class="card span-2 reveal">
+        <div class="big-num">313</div>
+        <h3 style="margin-top:14px">Exercises built in</h3>
+        <p>Barbell, dumbbell, cable, machine, bodyweight — ready for planned sessions and mid-workout swaps.</p>
+      </article>
+      <article class="card span-2 reveal">
+        <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+        <h3>Rest, handled</h3>
+        <p>Timers start when a set ends and nudge you when it&rsquo;s time to lift again — phone in pocket, Watch on wrist.</p>
+      </article>
+      <article class="card span-2 reveal">
+        <div class="watch-row">
+          <div class="watch" aria-hidden="true"><div class="watch-screen"><small>Rest</small><b class="mono">1:30</b><small>Set 3 of 4</small></div></div>
+          <div>
+            <h3>Apple Watch, standalone</h3>
+            <p style="margin-top:8px">Log sets and check what&rsquo;s next without touching your phone.</p>
+          </div>
+        </div>
+      </article>
+      <article class="card span-3 reveal">
+        <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 9 12l4 3 7-9"/><path d="M15 6h5v5"/></svg></span>
+        <h3>Progress you can read</h3>
+        <p>Volume, PRs, and estimated strength per lift — clean charts that show plateaus early, not vanity metrics.</p>
+        <div class="card-visual mini-rows">
+          <div class="mini-row">Bench press <span class="mono" style="color:var(--ok);font-weight:700">+15 lb · 8 weeks</span></div>
+          <div class="mini-row">Barbell row <span class="mono" style="color:var(--ok);font-weight:700">+20 lb · 8 weeks</span></div>
+        </div>
+      </article>
+      <article class="card span-3 reveal">
+        <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M10.5 5h3"/></svg></span>
+        <h3>iPhone, iPad, and Watch</h3>
+        <p>Plan on iPad, lift with Watch, review on iPhone. One purchase covers every screen you own.</p>
+        <div class="card-visual pills"><span class="pill">iOS</span><span class="pill">iPadOS</span><span class="pill">watchOS</span><span class="pill">Private iCloud</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section price" id="price">
+  <div class="wrap price-grid">
+    <div class="reveal">
+      <span class="eyebrow">Pricing</span>
+      <h2>$0.99 once.<br>That&rsquo;s the entire<br>pricing table.</h2>
+      <p class="lead">Most strength apps rent you your own training log for $95.99 a year. Fitter costs less than the chalk. Pay once, lift forever, cancel nothing.</p>
+    </div>
+    <div class="price-card reveal">
+      <div class="price-compare">
+        <span class="amount">$0.99</span>
+        <span><span class="once">once</span><br><span class="was">vs <s>$95.99/year</s> elsewhere</span></span>
+      </div>
+      <ul class="price-list">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Every feature, no Pro tier</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No subscription, account, or ads</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>iPhone, iPad, and Apple Watch</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fitbod import included</li>
+      </ul>
+      <a class="btn btn-white btn-lg" href="https://apps.apple.com/app/id6851833633">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.94 3.6 2.88 1.45-.06 2-.93 3.74-.93s2.24.93 3.77.9c1.56-.02 2.55-1.41 3.5-2.8 1.1-1.61 1.55-3.17 1.58-3.25-.04-.02-3.03-1.16-3.07-4.6ZM14.15 4.06c.8-.97 1.34-2.31 1.19-3.65-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.64Z"/></svg>
+        Get Fitter on the App Store
+      </a>
+      <p class="price-note">One-time purchase · Family Sharing where available</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="eyebrow" style="justify-content:center">FAQ</span>
+      <h2>Straight answers.</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Is there really no subscription?<span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">Really. You pay $0.99 once on the App Store. No recurring fees, no ads, no account, and nothing to cancel later.</p>
+      </details>
+      <details>
+        <summary>Does AI pick my weights?<span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">No. AI only understands what you said — &ldquo;rack taken,&rdquo; &ldquo;30 minutes,&rdquo; &ldquo;shoulder hurts.&rdquo; Fixed math calculates every weight from your last session, so a language model never guesses numbers onto your bar.</p>
+      </details>
+      <details>
+        <summary>What can I say to replan a workout?<span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">One plain sentence about what changed: equipment, time, soreness, travel, no barbell this week. Fitter rebuilds today&rsquo;s session and keeps sets you already finished.</p>
+      </details>
+      <details>
+        <summary>Can I import my Fitbod workouts?<span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">Yes. Fitbod import brings your history and PRs with you, and progression continues from your real numbers instead of a blank log.</p>
+      </details>
+      <details>
+        <summary>How does syncing work?<span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="a">Through your own private iCloud, across iPhone, iPad, and Apple Watch. There is no Fitter account and no Fitter server holding your data.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap reveal">
+    <h2>Skip the free trial.<br>It&rsquo;s $0.99.</h2>
+    <p class="lead">Your next workout is already planned. Say what changed, and lift anyway.</p>
+    <a class="btn btn-brand btn-lg" href="https://apps.apple.com/app/id6851833633">Get Fitter · $0.99 once</a>
+  </div>
+</section>
+</main>
 
 <footer>
-<nav><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="https://apps.apple.com/app/id6851833633">App Store</a></nav>
-<span>© 2026 Michael Shih</span>
+  <div class="wrap footer-inner">
+    <a class="logo" href="#" style="font-size:16px">
+      <span class="logo-mark" style="width:28px;height:28px;border-radius:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 12h11M4 8v8M7.5 6.5v11M20 8v8M16.5 6.5v11"/></svg></span>
+      Fitter
+    </a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+      <a href="https://apps.apple.com/app/id6851833633">App Store</a>
+    </nav>
+    <p class="footer-note">No servers. Your lifts live in your iCloud.</p>
+  </div>
 </footer>
-</main></body></html>
+
+<script>
+const scenarios = {
+  rack: {
+    prompt: "The rack is taken and I only have 30 minutes",
+    sub: "Swapped to dumbbells · same muscles, same volume",
+    note: "Weights carried over from your log",
+    rows: [
+      ["Dumbbell bench press", "4 sets of 10 · 40 lb", "New"],
+      ["Bent-over dumbbell row", "3 sets of 10 · 40 lb", "New"],
+      ["Arnold press", "3 sets of 12 · 25 lb", ""],
+      ["Hammer curl", "3 sets of 10 · 25 lb", ""]
+    ]
+  },
+  time: {
+    prompt: "I only have 30 minutes today",
+    sub: "Trimmed to compounds · accessories moved to Friday",
+    note: "Nothing deleted — just rescheduled",
+    rows: [
+      ["Barbell row", "3 sets of 9 · 105 lb", ""],
+      ["Incline bench press", "3 sets of 9 · 105 lb", ""],
+      ["Cable fly", "2 sets of 12 · 30 lb", "Superset"],
+      ["Hammer curl", "2 sets of 10 · 25 lb", "Superset"]
+    ]
+  },
+  shoulder: {
+    prompt: "My shoulder hurts today",
+    sub: "Overhead work removed · pressing kept shoulder-friendly",
+    note: "Standing note saved: go easy on shoulders",
+    rows: [
+      ["Chest-supported row", "4 sets of 10 · 90 lb", "New"],
+      ["Landmine press", "3 sets of 10 · 45 lb", "New"],
+      ["Cable lateral raise", "3 sets of 14 · 10 lb", "Light"],
+      ["Hammer curl", "3 sets of 10 · 25 lb", ""]
+    ]
+  }
+};
+const thumb = '<span class="ex-thumb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 12h11M4 8v8M7.5 6.5v11M20 8v8M16.5 6.5v11"/></svg></span>';
+function renderScenario(key) {
+  const s = scenarios[key];
+  document.getElementById("demo-prompt-text").textContent = s.prompt;
+  document.getElementById("demo-prompt-sub").textContent = s.sub;
+  document.getElementById("demo-note").textContent = s.note;
+  document.getElementById("demo-rows").innerHTML = s.rows.map(function (r, i) {
+    return '<div class="ex-row row-swap" style="animation-delay:' + (i * 70) + 'ms">' + thumb +
+      '<div class="ex-main"><div class="ex-name">' + r[0] + '</div><div class="ex-detail">' + r[1] + '</div></div>' +
+      (r[2] ? '<span class="badge-new">' + r[2] + '</span>' : '') + '</div>';
+  }).join("");
+}
+document.querySelectorAll(".chip").forEach(function (chip) {
+  chip.addEventListener("click", function () {
+    document.querySelectorAll(".chip").forEach(function (c) {
+      c.classList.remove("active"); c.setAttribute("aria-selected", "false");
+    });
+    chip.classList.add("active"); chip.setAttribute("aria-selected", "true");
+    renderScenario(chip.dataset.scenario);
+  });
+});
+renderScenario("rack");
+const io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { threshold: 0.04, rootMargin: '0px 0px -4% 0px' });
+document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+</script>
+</body>
+</html>
