@@ -1,23 +1,200 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Fitter</title><link rel="icon" href="icon.png"><style>
-:root{--ground:#fff;--ink:#111;--quiet:#5c5c62;--accent:#0062f0}
-@media(prefers-color-scheme:dark){:root{--ground:#000;--ink:#f5f5f7;--quiet:#a1a1a8;--accent:#5aa2ff}}
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Fitter — Strength Training, $0.99 Once</title>
+<meta name="description" content="Fitter plans your lifting from what you actually moved last time. Adjust the whole session in one sentence. $0.99 once, no subscription, no account, no ads.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141413'/%3E%3Crect x='7' y='13' width='4' height='6' rx='1' fill='%23FAF9F6'/%3E%3Crect x='21' y='13' width='4' height='6' rx='1' fill='%23FAF9F6'/%3E%3Crect x='11' y='15' width='10' height='2' fill='%23FAF9F6'/%3E%3C/svg%3E">
+<style>
+:root{
+--bg:#FAF9F6;--surface:#FFFFFF;--well:#F2F0EB;--well-hover:#EAE7E0;
+--line:#E6E3DC;--line-strong:#CEC9BE;
+--ink:#141413;--ink-2:#575550;--ink-3:#6E6B65;
+--accent:#C4451E;--accent-soft:rgba(196,69,30,.08);
+--cta-bg:#141413;--cta-bg-hover:#2A2A27;--cta-ink:#FAF9F6;
+--diff-add-bg:#EDF5F0;--diff-add-ink:#1F5E3B;
+--diff-del-bg:#F8EFEA;--diff-del-ink:#8C3B2B;
+--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Hiragino Sans","Segoe UI",system-ui,sans-serif;
+--font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media(prefers-color-scheme:dark){:root{
+--bg:#0E0E0D;--surface:#161614;--well:#1E1E1B;--well-hover:#282824;
+--line:#272723;--line-strong:#3D3D37;
+--ink:#F2F1EC;--ink-2:#A3A098;--ink-3:#848179;
+--accent:#E86F48;--accent-soft:rgba(232,111,72,.14);
+--cta-bg:#F2F1EC;--cta-bg-hover:#FFFFFF;--cta-ink:#0E0E0D;
+--diff-add-bg:rgba(111,207,151,.10);--diff-add-ink:#72D19A;
+--diff-del-bg:rgba(224,134,114,.10);--diff-del-ink:#E58D78;
+}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:600px;margin:0 auto;padding:72px 24px 96px}
-header{display:flex;align-items:center;gap:14px;margin-bottom:48px}
-header img{width:60px;height:60px;border-radius:14px}
-header a{color:inherit;text-decoration:none;font-weight:700;font-size:20px}
-h1{font-size:34px;line-height:1.15;margin:0 0 20px}
-h2{font-size:19px;margin:32px 0 4px}
-p{margin:0 0 12px}
-a{color:var(--accent)}
-.cta{display:inline-block;margin:20px 0 8px;padding:14px 28px;border-radius:14px;background:var(--accent);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
-.cta-note{color:var(--quiet);font-size:14px;margin:0 0 28px}
-footer{margin-top:64px;color:var(--quiet);font-size:14px}
-</style></head><body><main><header><img src="icon.png" alt=""><a href="./">Fitter</a></header>
-<h1>Your next workout is ready.</h1>
-<p>Fitter plans your strength training on iPhone, iPad and Apple Watch, and picks every weight from what you lifted last time.</p>
-<p><a class="cta" href="https://apps.apple.com/app/id6851833633">Get Fitter ($0.99)</a></p>
-<p class="cta-note">One-time purchase. No subscription, no account, no ads.</p>
-<p><a href="privacy.html">Privacy</a> &nbsp; <a href="support.html">Support</a></p>
-<footer>© 2026 Michael Shih</footer></main></body></html>
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);border-top:2px solid var(--ink)}
+main{max-width:720px;margin:0 auto;padding:clamp(24px,4vw,36px) clamp(20px,5vw,32px) clamp(64px,10vw,96px)}
+header{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:-.015em}
+.brand svg{display:block}
+.platform{font-family:var(--font-mono);font-size:12px;color:var(--ink-3);letter-spacing:.02em}
+.platform .short{display:none}
+@media(max-width:420px){.platform .long{display:none}.platform .short{display:inline}}
+.hero{margin-top:clamp(48px,9vw,80px)}
+.eyebrow{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 16px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+h1{font-size:clamp(2.125rem,5.5vw,3.125rem);line-height:1.08;font-weight:600;letter-spacing:-.032em;text-wrap:balance;margin:0 0 16px}
+.lead{font-size:clamp(1.0625rem,2.2vw,1.25rem);line-height:1.5;letter-spacing:-.012em;color:var(--ink-2);max-width:50ch;text-wrap:pretty;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:10px;background:var(--cta-bg);color:var(--cta-ink);font-size:15px;font-weight:500;letter-spacing:-.01em;text-decoration:none;border:1px solid transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(20,20,19,.12);transition:background-color 140ms ease,transform 100ms cubic-bezier(.2,0,0,1),box-shadow 140ms ease}
+.cta-price{font-family:var(--font-mono);font-size:13.5px;font-variant-numeric:tabular-nums;opacity:.78;padding-left:10px;border-left:1px solid currentColor}
+.cta-arrow{font-size:14px;opacity:.65;transition:transform 140ms ease,opacity 140ms ease}
+.cta:hover{background:var(--cta-bg-hover);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(20,20,19,.12)}
+.cta:hover .cta-arrow{transform:translate(1.5px,-1.5px);opacity:1}
+.cta:active{transform:translateY(1px) scale(.99)}
+.cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.trust{font-size:13px;line-height:1.45;color:var(--ink-3);margin:0}
+@media(max-width:520px){.trust{flex-basis:100%}}
+.specimen{margin-top:clamp(48px,8vw,72px);background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.spec-head{display:flex;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.spec-body{padding:20px}
+@media(min-width:640px){.spec-body{padding:24px}}
+.specimen input{position:absolute;opacity:0;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 11px;border-radius:7px;font-size:12.5px;font-weight:500;background:var(--well);color:var(--ink-2);border:1px solid transparent;cursor:pointer;transition:background-color 140ms ease,color 140ms ease}
+.chip:hover{background:var(--well-hover)}
+.chip .cdot{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:0}
+#sc-1:checked~.chips label[for=sc-1],#sc-2:checked~.chips label[for=sc-2],#sc-3:checked~.chips label[for=sc-3]{background:var(--surface);color:var(--ink);border-color:var(--line-strong);box-shadow:0 1px 2px rgba(20,20,19,.06)}
+#sc-1:checked~.chips label[for=sc-1] .cdot,#sc-2:checked~.chips label[for=sc-2] .cdot,#sc-3:checked~.chips label[for=sc-3] .cdot{opacity:1}
+#sc-1:focus-visible~.chips label[for=sc-1],#sc-2:focus-visible~.chips label[for=sc-2],#sc-3:focus-visible~.chips label[for=sc-3]{outline:2px solid var(--accent);outline-offset:2px}
+.panel{display:none}
+#sc-1:checked~.panel-1,#sc-2:checked~.panel-2,#sc-3:checked~.panel-3{display:block}
+.prompt{display:flex;align-items:baseline;gap:10px;background:var(--well);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:18px}
+.prompt .chev{font-family:var(--font-mono);color:var(--accent);font-weight:600}
+.prompt .say{font-size:16px;line-height:1.45;letter-spacing:-.01em;flex:1}
+.prompt .stamp{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.diff-meta{display:flex;justify-content:space-between;gap:12px;font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.diff{list-style:none;margin:0;padding:0}
+.diff li{display:grid;grid-template-columns:16px minmax(0,1fr) auto auto;gap:12px;align-items:baseline;padding:12px 8px;border-bottom:1px solid var(--line)}
+.diff li:last-child{border-bottom:none}
+.diff .sign{font-family:var(--font-mono);font-size:13px;text-align:center;color:var(--ink-3)}
+.diff .name{font-size:15px;font-weight:500;letter-spacing:-.01em}
+.diff .load{font-family:var(--font-mono);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;color:var(--ink-2)}
+.diff .tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.diff li.add{background:var(--diff-add-bg);box-shadow:inset 2px 0 0 var(--diff-add-ink);border-radius:4px}
+.diff li.add .sign{color:var(--diff-add-ink)}
+.diff li.del{opacity:.65}
+.diff li.del .sign{color:var(--diff-del-ink)}
+.diff li.del .name{text-decoration:line-through;text-decoration-color:var(--diff-del-ink)}
+@media(max-width:560px){
+.diff li{grid-template-columns:16px minmax(0,1fr) auto}
+.diff .tag{grid-column:2}
+.prompt .stamp{display:none}
+}
+.spec-foot{font-family:var(--font-mono);font-size:12px;color:var(--ink-3);background:var(--well);border-top:1px solid var(--line);padding:12px 20px}
+.ledger{margin-top:clamp(56px,9vw,84px)}
+.section-label{font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0 0 20px}
+.ledger ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ledger li{display:grid;grid-template-columns:28px 1fr;gap:6px 16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.ledger li:last-child{border-bottom:none}
+.ledger .idx{font-family:var(--font-mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-3);padding-top:2px}
+.ledger h3{font-size:15px;font-weight:500;letter-spacing:-.01em;margin:0}
+.ledger p{font-size:15px;line-height:1.6;letter-spacing:-.006em;color:var(--ink-2);margin:4px 0 0}
+@media(min-width:640px){
+.ledger li{grid-template-columns:36px 200px 1fr;gap:16px 24px}
+.ledger p{margin:0}
+}
+.closing{margin-top:clamp(56px,8vw,76px);border-top:1px solid var(--line);padding-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;justify-content:space-between}
+.closing p{font-size:17px;font-weight:500;letter-spacing:-.012em;margin:0}
+.cta-quiet{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;border-radius:10px;background:transparent;border:1px solid var(--line-strong);color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;transition:background-color 140ms ease,border-color 140ms ease}
+.cta-quiet:hover{background:var(--well);border-color:var(--ink)}
+.cta-quiet:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+footer{margin-top:48px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:var(--ink-3)}
+footer nav{display:flex;gap:20px}
+footer a{color:var(--ink-3);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<header>
+<div class="brand"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--ink)"/><rect x="7" y="13" width="4" height="6" rx="1" fill="var(--bg)"/><rect x="21" y="13" width="4" height="6" rx="1" fill="var(--bg)"/><rect x="11" y="15" width="10" height="2" fill="var(--bg)"/></svg>Fitter</div>
+<div class="platform"><span class="long">iOS · iPadOS · watchOS</span><span class="short">iOS · Watch</span></div>
+</header>
+
+<section class="hero" aria-labelledby="hero-title">
+<p class="eyebrow"><span class="dot"></span>Strength training · $0.99 once</p>
+<h1 id="hero-title">Your next workout is ready.</h1>
+<p class="lead">Fitter plans your lifting from what you actually moved last time. When the gym changes, adjust the whole session in one sentence.</p>
+<div class="hero-actions">
+<a class="cta" href="https://apps.apple.com/app/id6851833633">Get Fitter<span class="cta-price">$0.99</span><span class="cta-arrow" aria-hidden="true">↗</span></a>
+<p class="trust">One-time purchase.<br>No subscription, no account, no ads.</p>
+</div>
+</section>
+
+<section class="specimen" aria-labelledby="adjust-label">
+<div class="spec-head"><span id="adjust-label">Adjustment preview</span><span>Tap a scenario</span></div>
+<div class="spec-body">
+<input type="radio" name="scenario" id="sc-1" checked>
+<input type="radio" name="scenario" id="sc-2">
+<input type="radio" name="scenario" id="sc-3">
+<div class="chips">
+<label class="chip" for="sc-1"><span class="cdot"></span>Rack is taken · 30 min</label>
+<label class="chip" for="sc-2"><span class="cdot"></span>Shoulder feels tight</label>
+<label class="chip" for="sc-3"><span class="cdot"></span>Hotel dumbbells only</label>
+</div>
+
+<div class="panel panel-1">
+<div class="prompt"><span class="chev">❯</span><span class="say">“The rack is taken and I only have 30 minutes.”</span><span class="stamp">Rebuilt ↵</span></div>
+<div class="diff-meta"><span>Upper push · 28 min</span><span>From your log</span></div>
+<ul class="diff">
+<li class="del"><span class="sign">−</span><span class="name">Barbell Bench Press</span><span class="load">4 × 6 · 185 lb</span><span class="tag">Swapped out</span></li>
+<li class="add"><span class="sign">+</span><span class="name">Dumbbell Bench Press</span><span class="load">3 × 8 · 70 lb ea</span><span class="tag">Matched load</span></li>
+<li><span class="sign">·</span><span class="name">Weighted Dip</span><span class="load">3 × 8 · +25 lb</span><span class="tag">Kept · −1 set</span></li>
+<li><span class="sign">·</span><span class="name">Cable Lateral Raise</span><span class="load">3 × 15 · 15 lb</span><span class="tag">Kept</span></li>
+<li class="del"><span class="sign">−</span><span class="name">Overhead Tricep Extension</span><span class="load">3 × 12 · 40 lb</span><span class="tag">Trimmed for time</span></li>
+</ul>
+</div>
+
+<div class="panel panel-2">
+<div class="prompt"><span class="chev">❯</span><span class="say">“My right shoulder feels tight today.”</span><span class="stamp">Rebuilt ↵</span></div>
+<div class="diff-meta"><span>Upper push · Joint-safe</span><span>From your log</span></div>
+<ul class="diff">
+<li class="del"><span class="sign">−</span><span class="name">Barbell Overhead Press</span><span class="load">4 × 5 · 115 lb</span><span class="tag">Removed overhead</span></li>
+<li class="add"><span class="sign">+</span><span class="name">Landmine Press</span><span class="load">3 × 10 · 65 lb</span><span class="tag">Neutral arc</span></li>
+<li class="del"><span class="sign">−</span><span class="name">Flat Barbell Bench</span><span class="load">4 × 6 · 185 lb</span><span class="tag">Swapped</span></li>
+<li class="add"><span class="sign">+</span><span class="name">Neutral-Grip DB Floor Press</span><span class="load">3 × 8 · 65 lb ea</span><span class="tag">Reduced ROM</span></li>
+<li><span class="sign">·</span><span class="name">Face Pull</span><span class="load">3 × 15 · 35 lb</span><span class="tag">Kept</span></li>
+</ul>
+</div>
+
+<div class="panel panel-3">
+<div class="prompt"><span class="chev">❯</span><span class="say">“At a hotel gym, only dumbbells up to 50 lb.”</span><span class="stamp">Rebuilt ↵</span></div>
+<div class="diff-meta"><span>Lower · Dumbbells ≤ 50 lb</span><span>From your log</span></div>
+<ul class="diff">
+<li class="del"><span class="sign">−</span><span class="name">Back Squat</span><span class="load">4 × 5 · 245 lb</span><span class="tag">No barbell</span></li>
+<li class="add"><span class="sign">+</span><span class="name">Bulgarian Split Squat</span><span class="load">4 × 10 · 50 lb ea</span><span class="tag">Capped at 50 lb</span></li>
+<li class="del"><span class="sign">−</span><span class="name">Romanian Deadlift</span><span class="load">3 × 8 · 205 lb</span><span class="tag">Swapped</span></li>
+<li class="add"><span class="sign">+</span><span class="name">Single-Leg DB RDL</span><span class="load">3 × 10 · 45 lb ea</span><span class="tag">Unilateral load</span></li>
+<li><span class="sign">·</span><span class="name">Hanging Knee Raise</span><span class="load">3 × 12 · BW</span><span class="tag">Kept</span></li>
+</ul>
+</div>
+</div>
+<div class="spec-foot">Weights calculated from your history. AI edits structure, never load.</div>
+</section>
+
+<section class="ledger" aria-labelledby="principles-label">
+<p class="section-label" id="principles-label">Principles</p>
+<ul>
+<li><span class="idx">01</span><h3>Fixed math, not guesswork</h3><p>AI reshapes the session when plans change; deterministic progression from your own log picks every weight and rep on the bar.</p></li>
+<li><span class="idx">02</span><h3>Private by architecture</h3><p>No account, no backend server, no analytics SDK. Your training history stays on your devices and syncs through your private iCloud.</p></li>
+<li><span class="idx">03</span><h3>Owned for $0.99</h3><p>Pay once across iPhone, iPad, and Apple Watch. No $96/year subscription wall, no ads, and one-tap Fitbod CSV import.</p></li>
+</ul>
+</section>
+
+<div class="closing">
+<p>Ready before you unrack.</p>
+<a class="cta-quiet" href="https://apps.apple.com/app/id6851833633">Get Fitter · $0.99 <span aria-hidden="true">↗</span></a>
+</div>
+
+<footer>
+<nav><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="https://apps.apple.com/app/id6851833633">App Store</a></nav>
+<span>© 2026 Michael Shih</span>
+</footer>
+</main></body></html>
